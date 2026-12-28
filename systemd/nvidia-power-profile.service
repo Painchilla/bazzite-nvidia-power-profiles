@@ -1,7 +1,7 @@
 [Unit]
 Description=Apply NVIDIA GPU power limit for current power profile
-After=multi-user.target suspend.target hibernate.target hybrid-sleep.target
-Wants=power-profiles-daemon.service
+After=multi-user.target suspend.target hibernate.target hybrid-sleep.target tuned-ppd.service
+Wants=tuned-ppd.service
 
 [Service]
 Type=oneshot
