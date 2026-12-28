@@ -1,0 +1,12 @@
+[Unit]
+Description=Apply NVIDIA GPU power limit for current power profile
+After=multi-user.target suspend.target hibernate.target hybrid-sleep.target
+Wants=power-profiles-daemon.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/default/nvidia-power-profile
+ExecStart=/var/local/bin/nvidia-power-profile.sh
+
+[Install]
+WantedBy=multi-user.target suspend.target hibernate.target hybrid-sleep.target

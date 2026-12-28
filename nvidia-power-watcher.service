@@ -1,0 +1,14 @@
+[Unit]
+Description=Watch power-profiles-daemon changes and update NVIDIA GPU power limit
+After=power-profiles-daemon.service dbus.service
+Requires=dbus.service
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/default/nvidia-power-profile
+ExecStart=/var/local/bin/nvidia-power-watcher.sh
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
