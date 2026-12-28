@@ -1,6 +1,7 @@
 [Unit]
-Description=Watch power-profiles-daemon changes and update NVIDIA GPU power limit
-After=power-profiles-daemon.service dbus.service
+Description=Watch power profile changes and update NVIDIA GPU power limit
+After=tuned-ppd.service dbus.service
+Wants=tuned-ppd.service
 Requires=dbus.service
 
 [Service]
