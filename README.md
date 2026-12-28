@@ -1,6 +1,6 @@
 # Bazzite NVIDIA Power Profiles
 
-Kopplung der Energieprofile von `power-profiles-daemon` (`power-saver`, `balanced`, `performance`) an das GPU-Power-Limit einer NVIDIA-Karte über `nvidia-smi` – ausgelegt für **Bazzite** (ostree/Atomic-kompatible Pfade unter `/var/local` und `/etc`).
+Kopplung der Energieprofile (`power-saver`, `balanced`, `performance`) an das GPU-Power-Limit einer NVIDIA-Karte über `nvidia-smi` – ausgelegt für **Bazzite** (ostree/Atomic-kompatible Pfade unter `/var/local` und `/etc`, inklusive Unterstützung für `tuned-ppd` / `tuned-adm` sowie SELinux-Kontext-Handling).
 
 ## Voraussetzung & Grenzen prüfen
 
@@ -25,6 +25,8 @@ cd bazzite-nvidia-power-profiles
 ./install.sh
 ```
 
+`install.sh` kopiert die Skripte und Units, legt bei Bedarf `/etc/default/nvidia-power-profile` an und setzt den SELinux-Kontext für `/var/local/bin` (mit `semanage` + `restorecon` und `chcon`-Fallback, damit `systemd` keinen `203/EXEC`-Fehler wirft).
+
 ## Konfiguration anpassen
 
 Nach der Installation kannst du die Zielwerte in `/etc/default/nvidia-power-profile` ändern:
@@ -44,7 +46,8 @@ sudo systemctl restart nvidia-power-watcher.service
 ## Prüfen & Debuggen
 
 ```bash
-powerprofilesctl get
+tuned-adm active
+busctl --system get-property net.hadess.PowerProfiles /net/hadess/PowerProfiles net.hadess.PowerProfiles ActiveProfile
 nvidia-smi -q -d POWER | grep -E "Power Limit|Power Draw"
 systemctl status nvidia-power-watcher.service
 journalctl -t nvidia-power-profile -n 20 --no-pager
